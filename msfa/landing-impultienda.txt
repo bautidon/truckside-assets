@@ -1,0 +1,587 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;700&display=swap');
+
+.vg-lp{
+  --dk:#15191C; --dk-alt:#1C2226; --dk-card:#232B30; --dk-line:#34404A; --lcd:#0F1316;
+  --lt:#EDEFEC; --lt-card:#F7F8F6; --lt-line:#D3D8D6;
+  --acento:#FFC20E; --acento-d:#9A6B00;
+  --valor:#FFC20E;
+  --h-dk:#F2F4F3; --tx-dk:#B8C2C7;
+  --h-lt:#15191C; --tx-lt:#3A454C;
+  --lb:#7E8B93; --rojo:#E5484D;
+  --disp:'Barlow Condensed',system-ui,sans-serif;
+  --sans:'Barlow',system-ui,-apple-system,sans-serif;
+  --mono:'Barlow Semi Condensed',system-ui,sans-serif;
+  font-family:var(--sans);color:var(--tx-lt);background:var(--lt);
+  line-height:1.6;font-size:18px;-webkit-font-smoothing:antialiased;
+}
+.vg-lp *{box-sizing:border-box}
+.vg-lp img{max-width:100%;display:block;height:auto}
+
+/* ===== SECCIONES: claro por defecto, oscuro con --dark ===== */
+.vg-lp .vg-sec{position:relative;padding:64px 0;background:var(--lt);color:var(--tx-lt)}
+.vg-lp .vg-sec--alt{background:var(--lt)}
+.vg-lp .vg-sec--dark,.vg-lp .vg-hero,.vg-lp .vg-sec--firma,.vg-lp .vg-sec--oferta{background:var(--dk);color:var(--tx-dk)}
+.vg-lp .vg-sec--dark2{background:var(--dk-alt);color:var(--tx-dk)}
+.vg-lp .vg-wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.vg-lp .vg-wrap--wide{max-width:1080px;margin:0 auto;padding:0 22px}
+.vg-lp .vg-center{text-align:center}
+
+/* ===== TIPOGRAFÍA ===== */
+.vg-lp .vg-h1{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5.4vw,54px);line-height:1.08;color:var(--h-dk);margin:0 0 18px;letter-spacing:-.01em}
+.vg-lp .vg-h2{font-family:var(--disp);font-weight:600;font-size:clamp(28px,3.8vw,36px);line-height:1.15;color:var(--h-lt);margin:0 0 16px}
+.vg-lp .vg-h3{font-family:var(--disp);font-weight:600;font-size:21px;line-height:1.25;color:var(--h-lt);margin:0 0 8px}
+.vg-lp .vg-kicker{font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.10em;color:var(--lb);margin:0 0 14px}
+.vg-lp .vg-lead{font-size:19px;line-height:1.6;margin:0 0 20px}
+.vg-lp .vg-sub{font-size:15px;color:var(--lb);margin:8px 0 0}
+.vg-lp .vg-em{color:var(--h-lt);font-weight:700}
+.vg-lp .vg-hero .vg-h2,.vg-lp .vg-sec--dark .vg-h2,.vg-lp .vg-sec--dark2 .vg-h2,.vg-lp .vg-sec--firma .vg-h2,.vg-lp .vg-sec--oferta .vg-h2,
+.vg-lp .vg-sec--dark .vg-h3,.vg-lp .vg-sec--dark2 .vg-h3,.vg-lp .vg-sec--firma .vg-h3,.vg-lp .vg-sec--oferta .vg-h3,
+.vg-lp .vg-hero .vg-em,.vg-lp .vg-sec--dark .vg-em,.vg-lp .vg-sec--dark2 .vg-em,.vg-lp .vg-sec--firma .vg-em,.vg-lp .vg-sec--oferta .vg-em{color:var(--h-dk)}
+.vg-lp .vg-red{color:var(--rojo);font-weight:700}
+
+/* ===== MOTIVO: rastro SYMPTOM ── MEASURE ── PART ===== */
+.vg-lp .vg-trail{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--lb);margin:0 auto 24px}
+.vg-lp .vg-trail i{display:block;width:28px;height:1px;background:var(--dk-line)}
+.vg-lp .vg-trail b{font-weight:500}
+.vg-lp .vg-trail b.on{color:var(--acento)}
+
+/* ===== LA CAJA DE LECTURA (motivo de marca) ===== */
+.vg-lp .vg-read{display:inline-flex;align-items:center;gap:16px;background:var(--lcd);border:1px solid var(--dk-line);border-radius:3px;padding:12px 18px;text-align:left}
+.vg-lp .vg-read-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--lb);display:block;margin:0 0 2px}
+.vg-lp .vg-read-val{font-family:var(--mono);font-weight:600;font-size:26px;line-height:1.1;color:var(--valor);font-variant-numeric:tabular-nums}
+.vg-lp .vg-read-ok{font-family:var(--mono);font-size:11px;letter-spacing:.10em;color:var(--acento);border:1px solid var(--acento);border-radius:3px;padding:4px 8px;white-space:nowrap}
+
+/* ===== TARJETAS ===== */
+.vg-lp .vg-card,.vg-lp .vg-pain,.vg-lp .vg-ben,.vg-lp .vg-step-card{background:var(--lt-card);border:1px solid var(--lt-line);border-radius:4px;padding:0 0 20px;overflow:hidden}
+.vg-lp .vg-band{display:block;height:3px;width:100%;background:var(--lt-line)}
+.vg-lp .vg-card-in,.vg-lp .vg-pain-in,.vg-lp .vg-ben-in,.vg-lp .vg-step-in{padding:20px 22px 0}
+.vg-lp .vg-cards{display:grid;gap:18px}
+@media(min-width:720px){.vg-lp .vg-cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:860px){.vg-lp .vg-cards--3{grid-template-columns:repeat(3,1fr)}}
+.vg-lp .vg-card-tag{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.10em;color:var(--lb);margin:0 0 8px}
+.vg-lp .vg-card-body{font-size:16px;margin:0}
+.vg-lp .vg-card-img{border:1px solid var(--lt-line);border-radius:3px;margin:0 0 14px;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--lt)}
+.vg-lp .vg-pain .vg-band{background:var(--rojo)}
+.vg-lp .vg-num{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--h-lt);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--lt-line);border-radius:3px;margin:0 0 12px}
+
+/* ===== BOTONES ===== */
+.vg-lp .vg-btn{display:inline-block;font-family:var(--sans);font-weight:700;font-size:17px;line-height:1.25;text-align:center;text-decoration:none;padding:17px 32px 15px;border-radius:4px;background:var(--acento);color:var(--dk);border:1px solid var(--acento);border-bottom:3px solid var(--acento-d);transition:transform .06s ease}
+.vg-lp .vg-btn:hover{transform:translateY(1px)}
+.vg-lp .vg-btn-note{font-size:14px;color:var(--lb);margin:12px 0 0}
+
+/* ===== HERO ===== */
+.vg-lp .vg-hero{padding:56px 0 54px}
+.vg-lp .vg-hero .vg-lead{color:var(--tx-dk)}
+.vg-lp .vg-hero-img{max-width:780px;margin:0 auto 26px;border:1px solid var(--dk-line);border-radius:4px;overflow:hidden}
+.vg-lp .vg-hero-badges{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:24px 0 0}
+.vg-lp .vg-hero-badge{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.10em;color:var(--lb)}
+
+@media(max-width:480px){.vg-lp .vg-hero{padding:34px 0 40px}.vg-lp .vg-h1{font-size:31px}.vg-lp .vg-hero .vg-lead{font-size:16px;margin-bottom:16px}.vg-lp .vg-trail{margin-bottom:14px}}
+
+/* ===== DOLORES Y BENEFICIOS ===== */
+.vg-lp .vg-pains,.vg-lp .vg-bens{display:grid;gap:16px;margin:26px 0 0}
+@media(min-width:720px){.vg-lp .vg-pains{grid-template-columns:repeat(2,1fr)}.vg-lp .vg-bens{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== SOLUCIÓN (oscuro) ===== */
+.vg-lp .vg-sec--dark2 .vg-lead{color:var(--tx-dk)}
+.vg-lp .vg-img-frame{border:1px solid var(--dk-line);border-radius:4px;overflow:hidden}
+
+/* ===== FIRMA: anatomía de una página ===== */
+.vg-lp .vg-anat{display:grid;gap:26px;margin:30px 0 0;align-items:start}
+@media(min-width:860px){.vg-lp .vg-anat{grid-template-columns:1fr 1fr}}
+.vg-lp .vg-anat-list{list-style:none;margin:0;padding:0}
+.vg-lp .vg-anat-list li{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--dk-line)}
+.vg-lp .vg-anat-list li:first-child{border-top:1px solid var(--dk-line)}
+.vg-lp .vg-anat-n{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--acento);border:1px solid var(--dk-line);border-radius:3px;height:34px;display:flex;align-items:center;justify-content:center}
+.vg-lp .vg-anat-t{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--h-dk);margin:0 0 4px}
+.vg-lp .vg-anat-d{font-size:15px;margin:0;color:var(--tx-dk)}
+.vg-lp .vg-split-foot,.vg-lp .vg-steps-foot{margin:30px 0 0;text-align:center}
+
+/* ===== 3 PASOS ===== */
+.vg-lp .vg-steps{display:grid;gap:18px;margin:28px 0 0}
+@media(min-width:760px){.vg-lp .vg-steps{grid-template-columns:repeat(3,1fr)}}
+.vg-lp .vg-step-num{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.10em;color:var(--acento-d);margin:0 0 10px}
+
+/* ===== CARRUSEL ===== */
+.vg-lp .vg-carousel{overflow:hidden;position:relative;margin:26px 0 0}
+.vg-lp .vg-carousel-hint{font-size:13px;color:var(--lb);margin:10px 0 0;text-align:center}
+.vg-lp .vg-track{display:flex;gap:14px;width:max-content;animation:vg-scroll 56s linear infinite}
+.vg-lp .vg-carousel:hover .vg-track{animation-play-state:paused}
+@keyframes vg-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.vg-lp .vg-track{animation:none}.vg-lp .vg-carousel{overflow-x:auto}}
+.vg-lp .vg-hint-touch{display:none}
+@media(hover:none){.vg-lp .vg-track{animation:none}.vg-lp .vg-carousel{overflow-x:auto;-webkit-overflow-scrolling:touch}.vg-lp .vg-hint-hover{display:none}.vg-lp .vg-hint-touch{display:inline}.vg-lp .vg-slide[aria-hidden]{display:none}}
+.vg-lp .vg-slide{flex:0 0 auto;width:220px}
+.vg-lp .vg-slide img{border:1px solid var(--dk-line);border-radius:3px}
+.vg-lp .vg-45{aspect-ratio:4/5;object-fit:cover;width:100%}
+.vg-lp .vg-169{aspect-ratio:16/9;object-fit:cover;width:100%}
+.vg-lp .vg-11{aspect-ratio:1/1;object-fit:cover;width:100%}
+
+/* ===== CASOS ILUSTRATIVOS ===== */
+.vg-lp .vg-cases{display:grid;gap:16px;margin:26px 0 0}
+@media(min-width:760px){.vg-lp .vg-cases{grid-template-columns:repeat(3,1fr)}}
+.vg-lp .vg-case{background:var(--lt-card);border:1px solid var(--lt-line);border-radius:4px;padding:20px}
+.vg-lp .vg-case-tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--lb);border:1px solid var(--lt-line);border-radius:3px;padding:3px 7px;display:inline-block;margin:0 0 12px}
+.vg-lp .vg-case-row{font-size:15px;margin:0 0 8px}
+.vg-lp .vg-case-row b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--lb);display:block;font-weight:500}
+.vg-lp .vg-case-note{font-size:13px;color:var(--lb);text-align:center;margin:16px 0 0}
+
+/* ===== STACK Y OFERTA ===== */
+.vg-lp .vg-offer-card{background:var(--dk-card);border:1px solid var(--dk-line);border-radius:4px;padding:30px 26px}
+.vg-lp .vg-stack-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--dk-line);font-size:16px;color:var(--tx-dk)}
+.vg-lp .vg-stack-row--bonus span:first-child::before{content:'+ ';font-family:var(--mono);color:var(--acento)}
+.vg-lp .vg-val{white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.vg-lp .vg-stack-tot{display:flex;justify-content:space-between;gap:16px;padding:16px 0 0;font-family:var(--disp);font-weight:600;font-size:20px;color:var(--h-dk)}
+.vg-lp .vg-price{margin:26px 0 6px;text-align:center}
+.vg-lp .vg-price-old{font-family:var(--mono);font-size:16px;color:var(--lb);text-decoration:line-through}
+.vg-lp .vg-price-box{display:inline-block;background:var(--lcd);border:1px solid var(--dk-line);border-radius:3px;padding:12px 26px;margin:8px 0 0}
+.vg-lp .vg-price-now{font-family:var(--mono);font-weight:600;font-size:clamp(46px,8vw,64px);line-height:1;color:var(--valor);display:block;font-variant-numeric:tabular-nums}
+.vg-lp .vg-save--big{display:table;margin:16px auto 0;padding:10px 20px;background:var(--dk);border:1px solid var(--acento);border-radius:4px;font-size:18px;color:var(--h-dk)}
+.vg-lp .vg-save--big strong{color:var(--acento);font-family:var(--mono)}
+.vg-lp .vg-price-note{font-size:14px;color:var(--lb);margin:10px 0 0;text-align:center}
+
+/* ===== CONTADOR ===== */
+.vg-lp .vg-timer{margin:22px 0 0;text-align:center}
+.vg-lp .vg-timer-lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.10em;color:var(--lb);margin:0 0 10px}
+.vg-lp .vg-timer-box{display:inline-flex;gap:8px;align-items:flex-end}
+.vg-lp .vg-timer-num{font-family:var(--mono);font-weight:600;font-size:30px;line-height:1;color:var(--h-dk);border:1px solid var(--dk-line);border-radius:3px;padding:8px 12px;background:var(--lcd)}
+.vg-lp .vg-timer-unit{font-family:var(--mono);font-size:11px;color:var(--lb);text-transform:uppercase}
+.vg-lp .vg-timer-msg{font-size:14px;color:var(--lb);margin:12px 0 0}
+
+/* ===== GARANTÍA ===== */
+.vg-lp .vg-guarantee{background:var(--lt-card);border:1px solid var(--lt-line);border-radius:4px;overflow:hidden}
+.vg-lp .vg-guarantee .vg-band{background:var(--acento)}
+.vg-lp .vg-guarantee-in{padding:24px 26px 26px}
+.vg-lp .vg-seal{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--acento-d);text-transform:uppercase;letter-spacing:.10em;margin:0 0 10px}
+
+/* ===== FAQ ===== */
+.vg-lp .vg-faq{margin:26px 0 0;border-top:1px solid var(--lt-line)}
+.vg-lp .vg-faq details{border-bottom:1px solid var(--lt-line);padding:16px 0}
+.vg-lp .vg-faq summary{cursor:pointer;list-style:none;font-family:var(--disp);font-weight:600;font-size:19px;color:var(--h-lt);display:flex;justify-content:space-between;gap:14px}
+.vg-lp .vg-faq summary::-webkit-details-marker{display:none}
+.vg-lp .vg-faq summary::after{content:'+';font-family:var(--mono);color:var(--acento-d);font-size:20px;line-height:1}
+.vg-lp .vg-faq details[open] summary::after{content:'–'}
+.vg-lp .vg-faq-a{margin:12px 0 0;font-size:16px}
+
+/* ===== CTA FINAL Y LEGALES ===== */
+.vg-lp .vg-final{padding:70px 0}
+.vg-lp .vg-final .vg-lead{color:var(--tx-dk)}
+.vg-lp .vg-trust{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:24px 0 0;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.10em;color:var(--lb)}
+.vg-lp .vg-legal{font-size:13px;color:var(--lb);text-align:center;padding:30px 22px;background:var(--dk-alt)}
+
+</style>
+<div style="margin:0">
+<div class="vg-lp">
+
+<!-- ============ 1. HERO ============ -->
+<section class="vg-hero">
+  <div class="vg-wrap vg-center">
+    <div class="vg-trail" translate="no"><b class="on">Symptom</b><i></i><b>Measure</b><i></i><b>Part</b></div>
+    <p class="vg-kicker">Field guide for HVAC techs · PDF for your phone · One payment</p>
+    <h1 class="vg-h1">Find the fault on any mini split on the first visit — even on inverter units you've never opened.</h1>
+    <p class="vg-lead">127 faults, each on <span class="vg-em">one page that tells you what to measure and in what order</span> — without going back to school, without digging through brand manuals, without googling in front of the customer and without a subscription.</p>
+
+    <div class="vg-hero-img">
+      <img class="vg-169" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_hero_169.jpg" width="1920" height="1080" loading="eager" alt="A phone showing a Mini Split Field Atlas page, resting on an outdoor mini split unit next to a clamp meter">
+    </div>
+
+    <p><a class="vg-btn" href="#vg-oferta">Yes, I want to find the fault the first time</a></p>
+    <p class="vg-btn-note">Save it to your phone tonight. Use it on tomorrow's first call.</p>
+
+    <div class="vg-hero-badges">
+      <span class="vg-hero-badge">127 faults</span>
+      <span class="vg-hero-badge">Inverter included</span>
+      <span class="vg-hero-badge">Works offline</span>
+      <span class="vg-hero-badge">30-day guarantee</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. DOLORES ============ -->
+<section class="vg-sec">
+  <div class="vg-wrap">
+    <p class="vg-kicker vg-center">Sound familiar?</p>
+    <h2 class="vg-h2 vg-center">Mini split calls shouldn't feel like a coin toss.</h2>
+    <div class="vg-pains">
+      <div class="vg-pain"><span class="vg-band"></span><div class="vg-pain-in">
+        <h3 class="vg-h3">You swap a part and it still won't cool.</h3>
+        <p class="vg-card-body">The capacitor was fine. Now you're out the part and back at square one, with the customer watching.</p>
+      </div></div>
+      <div class="vg-pain"><span class="vg-band"></span><div class="vg-pain-in">
+        <h3 class="vg-h3">You get the callback three days later.</h3>
+        <p class="vg-card-body">It ran when you left. Now it's a free trip back and a review you didn't want.</p>
+      </div></div>
+      <div class="vg-pain"><span class="vg-band"></span><div class="vg-pain-in">
+        <h3 class="vg-h3">You google the error code in the living room.</h3>
+        <p class="vg-card-body">Five forum threads, three different answers, and the homeowner asking if you know what you're doing.</p>
+      </div></div>
+      <div class="vg-pain"><span class="vg-band"></span><div class="vg-pain-in">
+        <h3 class="vg-h3">You freeze when it's an inverter board.</h3>
+        <p class="vg-card-body">Central air you can do half asleep. A ductless unit with a blinking code and a DC compressor? You guess.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. BENEFICIOS ============ -->
+<section class="vg-sec">
+  <div class="vg-wrap--wide">
+    <p class="vg-kicker vg-center">What changes</p>
+    <h2 class="vg-h2 vg-center">Six things no HVAC book ever gave you.</h2>
+    <div class="vg-bens">
+      <div class="vg-ben"><span class="vg-band"></span><div class="vg-ben-in">
+        <span class="vg-num" translate="no">01</span>
+        <h3 class="vg-h3">You walk in knowing where to start.</h3>
+        <p class="vg-card-body">Find the symptom, open the page, and the first check is right there.</p>
+      </div></div>
+      <div class="vg-ben"><span class="vg-band"></span><div class="vg-ben-in">
+        <span class="vg-num" translate="no">02</span>
+        <h3 class="vg-h3">You stop paying for parts you didn't need.</h3>
+        <p class="vg-card-body">Every page ends with the reading you have to see before you condemn the part.</p>
+      </div></div>
+      <div class="vg-ben"><span class="vg-band"></span><div class="vg-ben-in">
+        <span class="vg-num" translate="no">03</span>
+        <h3 class="vg-h3">You stop taking callbacks.</h3>
+        <p class="vg-card-body">You fix the cause, not the part that was easiest to swap.</p>
+      </div></div>
+      <div class="vg-ben"><span class="vg-band"></span><div class="vg-ben-in">
+        <span class="vg-num" translate="no">04</span>
+        <h3 class="vg-h3">You stop guessing on inverter units.</h3>
+        <p class="vg-card-body">Thermistor tables, DC compressor and IPM checks, step by step.</p>
+      </div></div>
+      <div class="vg-ben"><span class="vg-band"></span><div class="vg-ben-in">
+        <span class="vg-num" translate="no">05</span>
+        <h3 class="vg-h3">You look like the expert in front of the customer.</h3>
+        <p class="vg-card-body">No more searching in the living room. You show them the reading and the fix.</p>
+      </div></div>
+      <div class="vg-ben"><span class="vg-band"></span><div class="vg-ben-in">
+        <span class="vg-num" translate="no">06</span>
+        <h3 class="vg-h3">You get your evenings back.</h3>
+        <p class="vg-card-body">Fewer trips back means the schedule you planned is the schedule you work.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. SOLUCIÓN ============ -->
+<section class="vg-sec vg-sec--dark2">
+  <div class="vg-wrap">
+    <p class="vg-kicker vg-center">Why it keeps happening</p>
+    <h2 class="vg-h2 vg-center">You're not missing know-how. You're missing the order.</h2>
+    <p class="vg-lead">Mini splits showed up faster than the training. School taught you central air and furnaces, the manuals are written brand by brand, and the inverter board is a black box nobody explained. So with the customer watching, you do the logical thing: swap what usually breaks and hope.</p>
+    <p class="vg-lead"><span class="vg-em">The One-Page Fault Path</span> fixes that. Every fault gets one page and the same route: the symptom as you see it, the likely causes ranked by how often they happen, the checks in order with the value that confirms each one, and what to do next.</p>
+    <div class="vg-img-frame" style="margin:30px 0 0">
+      <img class="vg-169" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_mecanismo_169.jpg" width="1920" height="1080" loading="lazy" alt="A clamp meter reading a mini split capacitor next to a phone with the matching Atlas page">
+    </div>
+    <p class="vg-sub vg-center">Measure first. Then swap the one part the reading points to.</p>
+    <div class="vg-steps-foot">
+      <a class="vg-btn" href="#vg-oferta">Yes, I want to stop guessing</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SECCIÓN FIRMA ============ -->
+<section class="vg-sec vg-sec--firma">
+  <div class="vg-wrap--wide">
+    <p class="vg-kicker vg-center">What's on every page</p>
+    <h2 class="vg-h2 vg-center">Anatomy of a fault page</h2>
+    <div class="vg-anat">
+      <div class="vg-img-frame"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_01_45.jpg" width="1120" height="1400" loading="lazy" alt="One full fault page of the Atlas with its five zones"></div>
+      <ol class="vg-anat-list">
+        <li><span class="vg-anat-n" translate="no">01</span><div><p class="vg-anat-t">The symptom, the way you see it</p><p class="vg-anat-d">"Indoor fan runs, outdoor unit silent." Not a textbook term: what's in front of you.</p></div></li>
+        <li><span class="vg-anat-n" translate="no">02</span><div><p class="vg-anat-t">Likely causes, ranked</p><p class="vg-anat-d">Common, less common, rare. You check the likely ones first.</p></div></li>
+        <li><span class="vg-anat-n" translate="no">03</span><div><p class="vg-anat-t">Checks in order</p><p class="vg-anat-d">Numbered, each with the value that confirms or rules out the cause.</p></div></li>
+        <li><span class="vg-anat-n" translate="no">04</span><div><p class="vg-anat-t">If you get X, do Y</p><p class="vg-anat-d">The next move for every result. No dead ends.</p></div></li>
+        <li><span class="vg-anat-n" translate="no">05</span><div><p class="vg-anat-t">Prove It Before You Swap It</p><p class="vg-anat-d">The reading you need to see before you condemn the part.</p></div></li>
+      </ol>
+    </div>
+    <div class="vg-split-foot">
+      <div class="vg-read" translate="no"><span><span class="vg-read-lbl">Reading</span><span class="vg-read-val">2.1 µF / rated 5</span></span><span class="vg-read-ok">PROVE IT ✓</span></div>
+      <p style="margin:26px 0 0"><a class="vg-btn" href="#vg-oferta">Yes, I want pages like this</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. CÓMO FUNCIONA — 3 PASOS ============ -->
+<section class="vg-sec">
+  <div class="vg-wrap--wide">
+    <p class="vg-kicker vg-center">How it works</p>
+    <h2 class="vg-h2 vg-center">Three steps, and it's on your phone tonight.</h2>
+    <div class="vg-steps">
+      <div class="vg-step-card"><span class="vg-band"></span><div class="vg-step-in">
+        <p class="vg-step-num" translate="no">STEP 01</p>
+        <h3 class="vg-h3">You download it once.</h3>
+        <p class="vg-card-body">The PDF arrives by email. Save it to your phone and it works with no signal, in an attic or on a roof.</p>
+      </div></div>
+      <div class="vg-step-card"><span class="vg-band"></span><div class="vg-step-in">
+        <p class="vg-step-num" translate="no">STEP 02</p>
+        <h3 class="vg-h3">You find the symptom.</h3>
+        <p class="vg-card-body">Open the finder, tap what you're looking at, and land on the right page in two taps.</p>
+      </div></div>
+      <div class="vg-step-card"><span class="vg-band"></span><div class="vg-step-in">
+        <p class="vg-step-num" translate="no">STEP 03</p>
+        <h3 class="vg-h3">You measure, then you fix.</h3>
+        <p class="vg-card-body">Follow the checks in order until a reading confirms the cause. Swap the right part, once.</p>
+      </div></div>
+    </div>
+    <div class="vg-steps-foot">
+      <a class="vg-btn" href="#vg-oferta">Yes, I want it on my phone tonight</a>
+      <p class="vg-btn-note">Two taps to the right page. One part swapped: the right one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ENTREGABLES ============ -->
+<section class="vg-sec">
+  <div class="vg-wrap--wide">
+    <p class="vg-kicker vg-center">What you get</p>
+    <h2 class="vg-h2 vg-center">Three guides that work together.</h2>
+    <div class="vg-cards vg-cards--3">
+      <div class="vg-card"><span class="vg-band"></span><div class="vg-card-in">
+        <img class="vg-card-img" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_e1_11.jpg" width="1400" height="1400" loading="lazy" alt="The Mini Split Field Atlas">
+        <p class="vg-card-tag">The system</p>
+        <h3 class="vg-h3">The Mini Split Field Atlas</h3>
+        <p class="vg-card-body">127 fault pages plus a symptom finder, in 9 blocks: no cooling, won't turn on, electrical, water and ice, noises, heating and defrost, remote and communication, error codes, inverter. Phone and print versions.</p>
+      </div></div>
+      <div class="vg-card"><span class="vg-band"></span><div class="vg-card-in">
+        <img class="vg-card-img" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_e2_11.jpg" width="1400" height="1400" loading="lazy" alt="Error Code Decoder">
+        <p class="vg-card-tag">When there's a code</p>
+        <h3 class="vg-h3">Error Code Decoder</h3>
+        <p class="vg-card-body">Error codes grouped by what they mean (communication, sensors, pressure, compressor, board), with the first 3 checks for each group and a cross-index of the most installed brands.</p>
+      </div></div>
+      <div class="vg-card"><span class="vg-band"></span><div class="vg-card-in">
+        <img class="vg-card-img" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_e3_11.jpg" width="1400" height="1400" loading="lazy" alt="Inverter Test Sheets">
+        <p class="vg-card-tag">When it's inverter</p>
+        <h3 class="vg-h3">Inverter Test Sheets</h3>
+        <p class="vg-card-body">The tables you need with the meter in hand: thermistor resistance vs. temperature, DC compressor, IPM module and DC fan motor tests, step by step.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. VISTAZO — CARRUSEL 4:5 ============ -->
+<section class="vg-sec vg-sec--dark2" id="vg-muestra">
+  <div class="vg-wrap--wide">
+    <p class="vg-kicker vg-center">A look inside</p>
+    <h2 class="vg-h2 vg-center">Every page follows the same path.</h2>
+    <p class="vg-lead vg-center" style="max-width:640px;margin:0 auto">This is how the pages are laid out: one fault, five zones and one reading that decides.</p>
+    <div class="vg-carousel">
+      <div class="vg-track">
+        <!-- COPIA A -->
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_01_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_02_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_03_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_04_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_05_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_06_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_07_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_08_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_09_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <div class="vg-slide"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_10_45.jpg" width="1120" height="1400" loading="lazy" alt="Sample page layout of the Mini Split Field Atlas"></div>
+        <!-- COPIA B -->
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_01_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_02_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_03_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_04_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_05_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_06_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_07_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_08_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_09_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+        <div class="vg-slide" aria-hidden="true"><img class="vg-45" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_vistazo_10_45.jpg" width="1120" height="1400" loading="lazy" alt=""></div>
+      </div>
+    </div>
+    <p class="vg-carousel-hint"><span class="vg-hint-hover">Hover to pause.</span><span class="vg-hint-touch">Swipe to see more pages.</span></p>
+  </div>
+</section>
+
+<!-- ============ 9. BONOS ============ -->
+<section class="vg-sec">
+  <div class="vg-wrap--wide">
+    <p class="vg-kicker vg-center">Free for the next 15 minutes</p>
+    <h2 class="vg-h2 vg-center">Three free extras. Each one answers a real doubt.</h2>
+    <div class="vg-cards vg-cards--3">
+      <div class="vg-card"><span class="vg-band"></span><div class="vg-card-in">
+        <img class="vg-card-img" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_b1_11.jpg" width="1400" height="1400" loading="lazy" alt="The 25 Faults That Fool Veterans">
+        <p class="vg-card-tag">Free extra 1</p>
+        <h3 class="vg-h3">The 25 Faults That Fool Veterans</h3>
+        <p class="vg-card-body">"I've been doing this 15 years. I don't need a beginner book." Fair. These are the intermittent, misleading faults that trip up techs with years on the truck.</p>
+      </div></div>
+      <div class="vg-card"><span class="vg-band"></span><div class="vg-card-in">
+        <img class="vg-card-img" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_b2_11.jpg" width="1400" height="1400" loading="lazy" alt="30 Install Mistakes That Look Like a Broken Unit">
+        <p class="vg-card-tag">Free extra 2</p>
+        <h3 class="vg-h3">30 Install Mistakes That Look Like a Broken Unit</h3>
+        <p class="vg-card-body">"Half my calls aren't a broken unit. Somebody installed it wrong." Same one-page format, so you stop condemning good parts.</p>
+      </div></div>
+      <div class="vg-card"><span class="vg-band"></span><div class="vg-card-in">
+        <img class="vg-card-img" src="https://cdn.jsdelivr.net/gh/bautidon/truckside-assets@main/msfa/msfa_en_b3_11.jpg" width="1400" height="1400" loading="lazy" alt="Customer Talk Scripts">
+        <p class="vg-card-tag">Free extra 3</p>
+        <h3 class="vg-h3">Customer Talk Scripts</h3>
+        <p class="vg-card-body">"Even when I find it, customers don't trust a quote for a board." What to say, and which reading to show them, so the quote gets a yes.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.vg-lp -->
+
+
+<div class="vg-lp">
+
+<!-- ============ 10. CASOS ILUSTRATIVOS ============ -->
+<section class="vg-sec">
+  <div class="vg-wrap--wide">
+    <p class="vg-kicker vg-center">How a page gets used</p>
+    <h2 class="vg-h2 vg-center">Three calls, before and after the page.</h2>
+    <div class="vg-cases">
+      <div class="vg-case">
+        <span class="vg-case-tag">Illustrative case</span>
+        <h3 class="vg-h3">Hums, outdoor fan won't start</h3>
+        <p class="vg-case-row"><b>Without the page</b>Swaps the fan motor first. Same hum.</p>
+        <p class="vg-case-row"><b>With the page</b>Check 1 is the fan capacitor: it reads 2.1 µF on a 5 µF rating. A cheap cap, not a motor.</p>
+      </div>
+      <div class="vg-case">
+        <span class="vg-case-tag">Illustrative case</span>
+        <h3 class="vg-h3">Communication error on a 12k ductless</h3>
+        <p class="vg-case-row"><b>Without the page</b>Quotes a new indoor board.</p>
+        <p class="vg-case-row"><b>With the page</b>The checks start at the interconnect wiring: a loose terminal at the outdoor unit. No board needed.</p>
+      </div>
+      <div class="vg-case">
+        <span class="vg-case-tag">Illustrative case</span>
+        <h3 class="vg-h3">Ices up at night, fine during the day</h3>
+        <p class="vg-case-row"><b>Without the page</b>Adds refrigerant. Callback in a week.</p>
+        <p class="vg-case-row"><b>With the page</b>Airflow checks come first: a clogged filter and the fan on low. No refrigerant added.</p>
+      </div>
+    </div>
+    <p class="vg-case-note">Illustrative examples of how the Atlas pages are used. Not customer testimonials.</p>
+  </div>
+</section>
+
+<!-- ============ 11. OFERTA ============ -->
+<section class="vg-sec vg-sec--oferta" id="vg-oferta">
+  <div class="vg-wrap">
+    <p class="vg-kicker vg-center">The offer</p>
+    <h2 class="vg-h2 vg-center">Everything, for one payment.</h2>
+    <div class="vg-offer-card">
+      <div class="vg-stack" translate="no">
+        <div class="vg-stack-row"><span>The Mini Split Field Atlas (127 fault pages)</span><span class="vg-val">$24.00</span></div>
+        <div class="vg-stack-row"><span>Error Code Decoder</span><span class="vg-val">$9.00</span></div>
+        <div class="vg-stack-row"><span>Inverter Test Sheets</span><span class="vg-val">$7.00</span></div>
+        <div class="vg-stack-row vg-stack-row--bonus"><span>The 25 Faults That Fool Veterans</span><span class="vg-val">$6.00</span></div>
+        <div class="vg-stack-row vg-stack-row--bonus"><span>30 Install Mistakes That Look Like a Broken Unit</span><span class="vg-val">$5.00</span></div>
+        <div class="vg-stack-row vg-stack-row--bonus"><span>Customer Talk Scripts</span><span class="vg-val">$5.00</span></div>
+        <div class="vg-stack-tot"><span>Total value</span><span class="vg-val">$56.00</span></div>
+      </div>
+      <div class="vg-price">
+        <span class="vg-price-old" translate="no">{{original_price}}</span><br>
+        <span class="vg-price-box"><span class="vg-read-lbl">Today</span><span class="vg-price-now" translate="no">{{price}}</span><span class="vg-read-lbl" style="margin-top:4px">{{currency}}</span></span>
+      </div>
+      <p class="vg-save vg-save--big">Today you save <strong translate="no">{{savings}}</strong> — <strong translate="no">64%</strong> off.</p>
+      <p class="vg-price-note">One payment. Lifetime access and updates. No subscription.</p>
+      <div class="vg-timer">
+        <p class="vg-timer-lbl">The 3 free extras expire in</p>
+        <div class="vg-timer-box" translate="no">
+          <span class="vg-timer-num" id="vg-min">15</span><span class="vg-timer-unit">min</span>
+          <span class="vg-timer-num" id="vg-sec">00</span><span class="vg-timer-unit">sec</span>
+        </div>
+        <p class="vg-timer-msg">After that the price stays the same. It's the free extras that go away.</p>
+      </div>
+      <p class="vg-center" style="margin-top:26px">
+        <a class="vg-btn" data-checkout href="/checkout">Yes, I want to find the fault the first time</a>
+      </p>
+      <p class="vg-btn-note vg-center">Instant access · 30-day First-Visit Guarantee · No subscription</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. GARANTÍA ============ -->
+<section class="vg-sec">
+  <div class="vg-wrap">
+    <div class="vg-guarantee"><span class="vg-band"></span><div class="vg-guarantee-in">
+      <p class="vg-seal">The First-Visit Guarantee — 30 days</p>
+      <h2 class="vg-h2">If it doesn't get you to the cause faster, you don't pay for it.</h2>
+      <p class="vg-lead">Use the Atlas on your next 5 mini split calls. If it doesn't point you to the cause faster on at least one of them, email us and get every cent back. <span class="vg-em">Keep the PDFs anyway.</span></p>
+      <p class="vg-card-body">We tie the guarantee to the one thing the Atlas promises: getting you to the cause faster on your own calls. If it doesn't do that, it isn't worth your money.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ 15. PREGUNTAS FRECUENTES ============ -->
+<section class="vg-sec">
+  <div class="vg-wrap">
+    <p class="vg-kicker vg-center">Questions</p>
+    <h2 class="vg-h2 vg-center">What techs ask before buying.</h2>
+    <div class="vg-faq">
+      <details><summary>I've got years in the field. Is this for beginners?</summary>
+        <p class="vg-faq-a">No. It's built for techs who already work: it goes straight to the symptom and the measurement. And Free Extra 1 covers the 25 faults that fool experienced techs.</p></details>
+      <details><summary>Does it work for my brand?</summary>
+        <p class="vg-faq-a">The Atlas is organized by symptom and system, not by brand, so it works on any mini split, standard or inverter. The Error Code Decoder includes a cross-index of the most installed brands.</p></details>
+      <details><summary>Can I use it on the job with no signal?</summary>
+        <p class="vg-faq-a">Yes. You download it once and it stays on your phone. There's also a print version for the truck.</p></details>
+      <details><summary>Does it replace my certification or the manufacturer's manual?</summary>
+        <p class="vg-faq-a">No. The Atlas puts your diagnosis in order. Refrigerant work still requires EPA 608 certification in the US (an ARCtick licence in Australia), electrical work follows local codes, and charge and settings always come from the manufacturer.</p></details>
+      <details><summary>Is it a subscription?</summary>
+        <p class="vg-faq-a">No. One payment of {{price}}, lifetime access, updates included.</p></details>
+      <details><summary>Why not just look up the code on YouTube?</summary>
+        <p class="vg-faq-a">YouTube gives you the code. The Atlas gives you the order: what to measure first, which value confirms the cause, and the reading you need before you swap the part.</p></details>
+      <details><summary>When do I get it?</summary>
+        <p class="vg-faq-a">Right after you pay, you get an email with your access.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 16. CTA FINAL ============ -->
+<section class="vg-sec vg-sec--oferta vg-final">
+  <div class="vg-wrap vg-center">
+    <div class="vg-trail" translate="no"><b>Symptom</b><i></i><b>Measure</b><i></i><b class="on">Part</b></div>
+    <p class="vg-kicker">One last thing</p>
+    <h2 class="vg-h2">Tomorrow's first mini split call doesn't have to be a guess.</h2>
+    <p class="vg-lead">127 faults, one page each, the error codes and the inverter tests, on your phone tonight. Two taps to the right page.</p>
+    <p style="margin-top:26px"><a class="vg-btn" data-checkout href="/checkout">Yes, I want to find the fault the first time</a></p>
+    <p class="vg-btn-note">One payment · 30-day First-Visit Guarantee · Instant access</p>
+    <div class="vg-trust">
+      <span>127 faults</span><span>Inverter included</span><span>Works offline</span><span>No subscription</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17. LEGALES ============ -->
+<div class="vg-legal">
+  <p>The Mini Split Field Atlas by Truckside Guides — digital PDF guide. No physical shipping. For the buyer's own professional use; resale and redistribution are not permitted. Written for trained HVAC technicians: refrigerant work requires EPA 608 certification in the US or an ARCtick refrigerant handling licence in Australia, and electrical work must follow local codes and licensing. It does not replace the manufacturer's service instructions. The cases shown are illustrative examples, not customer testimonials.</p>
+</div>
+
+</div><!-- /.vg-lp -->
+
+<script>
+(function(){
+  var KEY = 'msfa_en_deadline';
+  var MIN = 15;
+  var el_m = document.getElementById('vg-min'), el_s = document.getElementById('vg-sec');
+  if(el_m && el_s){
+    var end;
+    try { end = parseInt(sessionStorage.getItem(KEY), 10); } catch(e){ end = null; }
+    if(!end || isNaN(end) || end < Date.now()){
+      end = Date.now() + MIN*60*1000;
+      try { sessionStorage.setItem(KEY, String(end)); } catch(e){}
+    }
+    (function tick(){
+      var d = Math.max(0, end - Date.now());
+      var m = Math.floor(d/60000), s = Math.floor((d%60000)/1000);
+      el_m.textContent = (m<10?'0':'')+m;
+      el_s.textContent = (s<10?'0':'')+s;
+      if(d>0) setTimeout(tick, 1000);
+    })();
+  }
+  /* arrastra UTM + fbclid al checkout de Impultienda */
+  var q = window.location.search;
+  if(q){
+    var links = document.querySelectorAll('a[data-checkout]');
+    for(var i=0;i<links.length;i++){
+      var h = links[i].getAttribute('href');
+      links[i].setAttribute('href', h + (h.indexOf('?')>-1 ? '&' + q.slice(1) : q));
+    }
+  }
+})();
+</script>
+</div>
